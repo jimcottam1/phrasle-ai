@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Phrasle AI — guess the daily hidden phrase one letter at a time. A fresh, AI-redesigned take on Phrasle with no backend, no accounts, just local stats and streaks." />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Phrasle AI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236366f1'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' font-family='system-ui,sans-serif' fill='white' font-weight='bold'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#keyboard">Skip to keyboard</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span class="brand-name">Phrasle <span class="brand-ai">AI</span></span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btn-theme" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+      <button class="icon-btn" id="btn-stats" type="button" aria-label="View statistics" title="Statistics">📊</button>
+      <button class="icon-btn" id="btn-how" type="button" aria-label="How to play" title="How to play">?</button>
+    </div>
+  </header>
+
+  <main class="game">
+    <section class="hint-bar" aria-label="Today's puzzle info">
+      <span class="hint-chip" id="hint-category">Category</span>
+      <span class="hint-chip hint-chip--tier" id="hint-tier">Tier</span>
+      <span class="hint-date" id="hint-date"></span>
+    </section>
+
+    <section class="lives" id="lives-row" aria-label="Lives remaining"></section>
+
+    <section class="phrase-board" id="phrase-board" aria-live="polite" aria-label="Hidden phrase"></section>
+
+    <p class="status-line" id="status-line" role="status" aria-live="polite">&nbsp;</p>
+
+    <section class="keyboard" id="keyboard" aria-label="Letter keyboard"></section>
+
+    <section class="end-panel" id="end-panel" hidden>
+      <h2 class="end-title" id="end-title"></h2>
+      <p class="end-sub" id="end-sub"></p>
+      <div class="end-actions">
+        <button class="btn btn--primary" id="btn-share" type="button">Share result 📤</button>
+        <button class="btn" id="btn-stats-end" type="button">View stats</button>
+      </div>
+      <p class="end-next" id="end-next"></p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>New phrase every day. No account, no tracking, no backend — everything stays on this device.</p>
+  </footer>
+
+  <!-- How to play modal -->
+  <div class="modal-backdrop" id="modal-how" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-how-title">
+      <button class="modal-close" id="close-how" type="button" aria-label="Close">✕</button>
+      <h2 class="modal-title" id="modal-how-title">How to play</h2>
+      <ol class="how-list">
+        <li><strong>Guess the hidden phrase</strong> one letter at a time using the on-screen or physical keyboard.</li>
+        <li><span class="swatch swatch--correct" aria-hidden="true"></span> A correct letter is revealed everywhere it appears in the phrase.</li>
+        <li><span class="swatch swatch--wrong" aria-hidden="true"></span> A wrong letter costs one life.</li>
+        <li>You have <strong>6 lives</strong>. Run out, and the phrase is revealed — game over for today.</li>
+        <li>The <strong>category</strong> is shown as a hint. A new phrase unlocks every day.</li>
+      </ol>
+      <button class="btn btn--primary btn--full" id="btn-got-it" type="button">Let's play</button>
+    </div>
+  </div>
+
+  <!-- Stats modal -->
+  <div class="modal-backdrop" id="modal-stats" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-stats-title">
+      <button class="modal-close" id="close-stats" type="button" aria-label="Close">✕</button>
+      <h2 class="modal-title" id="modal-stats-title">Statistics</h2>
+      <div id="stats-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
